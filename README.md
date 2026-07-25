@@ -132,7 +132,7 @@ pip install dhooks-lite
 
 ## Documentation
 
-For a full documentation of all classes please see the [official docs](https://dhooks-lite.readthedocs.io/en/latest/).
+For a full documentation of all classes please see the [official docs](https://dhooks-lite.readthedocs.io).
 
 ## Contribution
 
