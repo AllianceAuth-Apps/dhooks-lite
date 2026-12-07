@@ -1,13 +1,15 @@
-.. dhooks-lite documentation master file, created by
-   sphinx-quickstart on Mon Nov 11 23:39:47 2019.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+===========
+dhooks-lite
+===========
 
-.. include:: ../README.md
-   :parser: myst_parser.sphinx_
+Build and send Discord webhook messages with Python objects.
+
+`GitHub <https://github.com/AllianceAuth-Apps/dhooks-lite>`_ · `Discord <https://discord.gg/zmh52wnfvM>`_
+
+See the :doc:`examples` to get started and the :doc:`api` for all classes.
 
 .. toctree::
-   :hidden:
    :maxdepth: 3
 
+   examples
    api

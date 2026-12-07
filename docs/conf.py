@@ -43,7 +43,6 @@ extensions = [
     "sphinx.ext.doctest",
     "sphinx.ext.coverage",
     "sphinx.ext.napoleon",
-    "myst_parser",
 ]
 
 # Add any paths that contain templates here, relative to this directory.
@@ -86,9 +85,7 @@ html_theme = "alabaster"
 # documentation.
 #
 html_theme_options = {
-    "description": (
-        "Another simple class wrapper for interacting with Discord webhooks."
-    ),
+    "description": "Build and send Discord webhook messages with Python objects.",
     "fixed_sidebar": True,
     "badge_branch": "master",
     "show_powered_by": False,
@@ -171,7 +168,7 @@ texinfo_documents = [
         "dhooks-lite Documentation",
         author,
         "dhooks-lite",
-        "One line description of project.",
+        "Build and send Discord webhook messages with Python objects.",
         "Miscellaneous",
     ),
 ]
@@ -197,6 +194,3 @@ epub_exclude_files = ["search.html"]
 
 # -- Extension configuration -------------------------------------------------
 autoclass_content = "both"
-
-# -- MyST parser
-myst_heading_anchors = 3
