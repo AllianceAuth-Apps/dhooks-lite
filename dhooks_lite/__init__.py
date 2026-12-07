@@ -1,4 +1,4 @@
-"""A wrapper for sending messages to Discord webhooks."""
+"""Build and send Discord webhook messages with Python objects."""
 
 from dhooks_lite.client import UserAgent, Webhook, WebhookResponse
 from dhooks_lite.embed import Author, Embed, Field, Footer, Image, Thumbnail
