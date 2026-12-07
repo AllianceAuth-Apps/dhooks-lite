@@ -243,8 +243,6 @@ class Thumbnail(Image):
 class Embed(_EmbedObject):
     """Embedded content for a message."""
 
-    # pylint: disable=too-many-instance-attributes
-
     MAX_CHARACTERS = 6000
     MAX_TITLE = 256
     MAX_DESCRIPTION = 2048
