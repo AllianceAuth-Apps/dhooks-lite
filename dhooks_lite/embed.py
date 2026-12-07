@@ -345,17 +345,19 @@ class Embed(_EmbedObject):
                 if not isinstance(field, Field):
                     raise TypeError("all elements in fields must be a Field")
 
+        description = str(description) if description else None
         if description and len(description) > self.MAX_DESCRIPTION:
             raise ValueError(
                 f"description exceeds max length of {self.MAX_DESCRIPTION} characters"
             )
 
+        title = str(title) if title else None
         if title and len(title) > self.MAX_TITLE:
             raise ValueError(f"title exceeds max length of {self.MAX_TITLE} characters")
 
-        self._title = str(title) if title else None
+        self._title = title
         self._type = "rich"
-        self._description = str(description) if description else None
+        self._description = description
         self._url = str(url) if url else None
         self._timestamp = timestamp
         self._color = int(color) if color is not None else None

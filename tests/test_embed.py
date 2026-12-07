@@ -181,7 +181,7 @@ class TestImage(TestCase):
             Image("my-url", height=-5)
 
 
-class TestEmbed(TestCase):
+class TestEmbed(TestCase):  # noqa: PLR0904
     def setUp(self) -> None:
         self.now = dt.datetime.now(dt.timezone.utc)
 
@@ -324,6 +324,18 @@ class TestEmbed(TestCase):
         ]
         with self.assertRaises(ValueError):
             Embed(description=description, fields=fields)
+
+    def test_converts_description_to_str(self):
+        # when
+        x = Embed(description=12345)  # type: ignore
+        # then
+        self.assertEqual(x.description, "12345")
+
+    def test_converts_title_to_str(self):
+        # when
+        x = Embed(title=42)  # type: ignore
+        # then
+        self.assertEqual(x.title, "42")
 
     def test_create_with_black_color(self):
         # when
