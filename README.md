@@ -19,7 +19,7 @@ Build and send Discord webhook messages with Python objects.
 ## Features
 
 - **Python objects**: Immutable webhook and embed objects; embeds convert to and from dicts
-- **Early checks**: Values are checked before anything is sent
+- **Early checks**: Values are checked against Discord's limits before anything is sent
 - **Auto-retry**: Retries on 502, 503 and 504 with backoff
 - **Logging**: Uses Python's standard logging
 
