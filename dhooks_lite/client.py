@@ -120,7 +120,7 @@ class Webhook:
         self._user_agent = user_agent
 
     def __repr__(self) -> str:
-        return f"{type(self).__name__}(url='{self.url}'')"
+        return f"{type(self).__name__}(url='{self.url}')"
 
     @property
     def url(self) -> str:

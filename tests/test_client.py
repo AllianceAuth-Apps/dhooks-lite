@@ -52,6 +52,14 @@ class TestWebhook(TestCase):
         # then
         self.assertTrue(repr(obj))
 
+    def test_repr_shows_url(self, requests_mocker):
+        # given
+        obj = Webhook(TEST_URL_1)
+        # when
+        result = repr(obj)
+        # then
+        self.assertEqual(result, f"Webhook(url='{TEST_URL_1}')")
+
     def test_has_str(self, requests_mocker):
         # given
         obj = Webhook(TEST_URL_1)
