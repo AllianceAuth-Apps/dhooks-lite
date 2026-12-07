@@ -13,3 +13,5 @@ docs/_build/
 .tox
 htmlcov/
 coverage.xml
+.temp/
+.ruff_cache/
