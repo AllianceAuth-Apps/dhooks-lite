@@ -86,6 +86,8 @@ class _EmbedObject:
 class Author(_EmbedObject):
     """Author in an Embed"""
 
+    MAX_CHARACTERS_NAME = 256
+
     def __init__(
         self,
         name: str,
@@ -96,12 +98,18 @@ class Author(_EmbedObject):
         """Initialize an author.
 
         Raises:
-            ValueError: when name is empty
+            ValueError: when name is empty or too long
         """
         if not name:
             raise ValueError("name can not be None")
 
-        self._name = str(name)
+        name = str(name)
+        if len(name) > self.MAX_CHARACTERS_NAME:
+            raise ValueError(
+                f"name can not exceed {self.MAX_CHARACTERS_NAME} characters"
+            )
+
+        self._name = name
         self._url = str(url) if url else None
         self._icon_url = str(icon_url) if icon_url else None
         self._proxy_icon_url = str(proxy_icon_url) if proxy_icon_url else None
@@ -181,6 +189,8 @@ class Field(_EmbedObject):
 class Footer(_EmbedObject):
     """Footer in an Embed"""
 
+    MAX_CHARACTERS_TEXT = 2048
+
     def __init__(
         self,
         text: str,
@@ -190,12 +200,18 @@ class Footer(_EmbedObject):
         """Initialize a footer.
 
         Raises:
-            ValueError: when text is empty
+            ValueError: when text is empty or too long
         """
         if not text:
             raise ValueError("text can not be None")
 
-        self._text = str(text)
+        text = str(text)
+        if len(text) > self.MAX_CHARACTERS_TEXT:
+            raise ValueError(
+                f"text can not exceed {self.MAX_CHARACTERS_TEXT} characters"
+            )
+
+        self._text = text
         self._icon_url = str(icon_url) if icon_url else None
         self._proxy_icon_url = str(proxy_icon_url) if proxy_icon_url else None
 

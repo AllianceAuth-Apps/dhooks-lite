@@ -43,6 +43,16 @@ class TestAuthor(TestCase):
         self.assertEqual(x.name, "Bruce Wayne")
         self.assertDictEqual(x.asdict(), {"name": "Bruce Wayne"})
 
+    def test_accepts_max_name(self):
+        # when
+        x = Author("x" * 256)
+        # then
+        self.assertEqual(len(x.name), 256)
+
+    def test_detects_name_limit(self):
+        with self.assertRaises(ValueError):
+            Author("x" * 257)
+
     def test_create_with_all_params(self):
         x = Author("Bruce Wayne", url="url-1", icon_url="url-2", proxy_icon_url="url-3")
         self.assertEqual(x.name, "Bruce Wayne")
@@ -119,6 +129,16 @@ class TestFooter(TestCase):
         x = Footer("Justice League")
         self.assertEqual(x.text, "Justice League")
         self.assertDictEqual(x.asdict(), {"text": "Justice League"})
+
+    def test_accepts_max_text(self):
+        # when
+        x = Footer("x" * 2048)
+        # then
+        self.assertEqual(len(x.text), 2048)
+
+    def test_detects_text_limit(self):
+        with self.assertRaises(ValueError):
+            Footer("x" * 2049)
 
     def test_create_with_all_params(self):
         x = Footer("Justice League", icon_url="url-1", proxy_icon_url="url-2")
