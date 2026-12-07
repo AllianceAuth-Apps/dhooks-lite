@@ -20,6 +20,6 @@ for x in range(max_runs):
         f"Hello, World! {x + 1} / {max_runs}", wait_for_response=True
     )
     if response.status_code == HTTPStatus.TOO_MANY_REQUESTS:
-        retry_after = response.content["retry_after"] / 1000
+        retry_after = (response.content or {}).get("retry_after", 1)
         logging.warning("rate limited - retry after %s", retry_after)
         sleep(retry_after)
