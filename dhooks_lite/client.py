@@ -94,6 +94,7 @@ class Webhook:
     """A Discord Webhook"""
 
     MAX_CHARACTERS = 2000
+    MAX_EMBEDS = 10
 
     def __init__(
         self,
@@ -119,7 +120,7 @@ class Webhook:
         self._user_agent = user_agent
 
     def __repr__(self) -> str:
-        return f"{type(self).__name__}(url='{self.url}'')"
+        return f"{type(self).__name__}(url='{self.url}')"
 
     @property
     def url(self) -> str:
@@ -234,8 +235,19 @@ class Webhook:
                 raise TypeError("embeds must be of type list")
 
             for embed in embeds:
-                if type(embed).__name__ != "Embed":
+                if not isinstance(embed, Embed):
                     raise TypeError("embeds elements must be of type Embed")
+
+            if len(embeds) > self.MAX_EMBEDS:
+                raise ValueError(f"embeds can not exceed {self.MAX_EMBEDS} objects")
+
+            # Discord applies the character limit across all embeds of a message
+            total = sum(x._total_characters() for x in embeds)
+            if total > Embed.MAX_CHARACTERS:
+                raise ValueError(
+                    f"embeds exceed maximum allowed char size of "
+                    f"{Embed.MAX_CHARACTERS} by {total - Embed.MAX_CHARACTERS}"
+                )
 
             payload["embeds"] = [x.asdict() for x in embeds]
 

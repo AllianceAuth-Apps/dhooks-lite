@@ -43,6 +43,16 @@ class TestAuthor(TestCase):
         self.assertEqual(x.name, "Bruce Wayne")
         self.assertDictEqual(x.asdict(), {"name": "Bruce Wayne"})
 
+    def test_accepts_max_name(self):
+        # when
+        x = Author("x" * 256)
+        # then
+        self.assertEqual(len(x.name), 256)
+
+    def test_detects_name_limit(self):
+        with self.assertRaises(ValueError):
+            Author("x" * 257)
+
     def test_create_with_all_params(self):
         x = Author("Bruce Wayne", url="url-1", icon_url="url-2", proxy_icon_url="url-3")
         self.assertEqual(x.name, "Bruce Wayne")
@@ -120,6 +130,16 @@ class TestFooter(TestCase):
         self.assertEqual(x.text, "Justice League")
         self.assertDictEqual(x.asdict(), {"text": "Justice League"})
 
+    def test_accepts_max_text(self):
+        # when
+        x = Footer("x" * 2048)
+        # then
+        self.assertEqual(len(x.text), 2048)
+
+    def test_detects_text_limit(self):
+        with self.assertRaises(ValueError):
+            Footer("x" * 2049)
+
     def test_create_with_all_params(self):
         x = Footer("Justice League", icon_url="url-1", proxy_icon_url="url-2")
         self.assertEqual(x.text, "Justice League")
@@ -161,7 +181,7 @@ class TestImage(TestCase):
             Image("my-url", height=-5)
 
 
-class TestEmbed(TestCase):
+class TestEmbed(TestCase):  # noqa: PLR0904
     def setUp(self) -> None:
         self.now = dt.datetime.now(dt.timezone.utc)
 
@@ -305,8 +325,56 @@ class TestEmbed(TestCase):
         with self.assertRaises(ValueError):
             Embed(description=description, fields=fields)
 
+    def test_converts_description_to_str(self):
+        # when
+        x = Embed(description=12345)  # type: ignore
+        # then
+        self.assertEqual(x.description, "12345")
+
+    def test_converts_title_to_str(self):
+        # when
+        x = Embed(title=42)  # type: ignore
+        # then
+        self.assertEqual(x.title, "42")
+
+    def test_create_with_black_color(self):
+        # when
+        x = Embed(description="x", color=0)
+        # then
+        self.assertEqual(x.color, 0)
+        self.assertEqual(x.asdict()["color"], 0)
+
+    def test_accepts_max_total_with_urls(self):
+        # when
+        x = Embed(
+            title="x" * 256,
+            description="x" * 4096,
+            footer=Footer("x" * 1648, icon_url="https://example.com/" + "x" * 500),
+            url="https://example.com/" + "x" * 500,
+            image=Image("https://example.com/" + "x" * 500),
+            timestamp=self.now,
+        )
+        # then
+        self.assertEqual(len(x.description), 4096)
+
+    def test_detects_max_total_with_footer_and_author(self):
+        with self.assertRaises(ValueError):
+            Embed(
+                title="x" * 256,
+                description="x" * 4096,
+                fields=[Field("x" * 256, "x" * 1024)],
+                footer=Footer("x" * 300),
+                author=Author("x" * 100),
+            )
+
+    def test_accepts_max_description(self):
+        # when
+        x = Embed(description="x" * 4096)
+        # then
+        self.assertEqual(len(x.description), 4096)
+
     def test_detects_max_description_limit(self):
-        large_string = "x" * 2049
+        large_string = "x" * 4097
         with self.assertRaises(ValueError):
             Embed(description=large_string)
 

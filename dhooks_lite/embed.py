@@ -1,12 +1,9 @@
 """Discord Embed."""
 
-import json
 import logging
 from datetime import datetime
 from types import UnionType
 from typing import Any, Union, get_origin, get_type_hints
-
-from dhooks_lite.serializers import JsonDateTimeEncoder
 
 logger = logging.getLogger(__name__)
 
@@ -86,6 +83,8 @@ class _EmbedObject:
 class Author(_EmbedObject):
     """Author in an Embed"""
 
+    MAX_CHARACTERS_NAME = 256
+
     def __init__(
         self,
         name: str,
@@ -96,12 +95,18 @@ class Author(_EmbedObject):
         """Initialize an author.
 
         Raises:
-            ValueError: when name is empty
+            ValueError: when name is empty or too long
         """
         if not name:
             raise ValueError("name can not be None")
 
-        self._name = str(name)
+        name = str(name)
+        if len(name) > self.MAX_CHARACTERS_NAME:
+            raise ValueError(
+                f"name can not exceed {self.MAX_CHARACTERS_NAME} characters"
+            )
+
+        self._name = name
         self._url = str(url) if url else None
         self._icon_url = str(icon_url) if icon_url else None
         self._proxy_icon_url = str(proxy_icon_url) if proxy_icon_url else None
@@ -181,6 +186,8 @@ class Field(_EmbedObject):
 class Footer(_EmbedObject):
     """Footer in an Embed"""
 
+    MAX_CHARACTERS_TEXT = 2048
+
     def __init__(
         self,
         text: str,
@@ -190,12 +197,18 @@ class Footer(_EmbedObject):
         """Initialize a footer.
 
         Raises:
-            ValueError: when text is empty
+            ValueError: when text is empty or too long
         """
         if not text:
             raise ValueError("text can not be None")
 
-        self._text = str(text)
+        text = str(text)
+        if len(text) > self.MAX_CHARACTERS_TEXT:
+            raise ValueError(
+                f"text can not exceed {self.MAX_CHARACTERS_TEXT} characters"
+            )
+
+        self._text = text
         self._icon_url = str(icon_url) if icon_url else None
         self._proxy_icon_url = str(proxy_icon_url) if proxy_icon_url else None
 
@@ -272,7 +285,7 @@ class Embed(_EmbedObject):
 
     MAX_CHARACTERS = 6000
     MAX_TITLE = 256
-    MAX_DESCRIPTION = 2048
+    MAX_DESCRIPTION = 4096
     MAX_FIELDS = 25
 
     def __init__(  # noqa: PLR0912, PLR0917
@@ -332,33 +345,45 @@ class Embed(_EmbedObject):
                 if not isinstance(field, Field):
                     raise TypeError("all elements in fields must be a Field")
 
+        description = str(description) if description else None
         if description and len(description) > self.MAX_DESCRIPTION:
             raise ValueError(
                 f"description exceeds max length of {self.MAX_DESCRIPTION} characters"
             )
 
+        title = str(title) if title else None
         if title and len(title) > self.MAX_TITLE:
             raise ValueError(f"title exceeds max length of {self.MAX_TITLE} characters")
 
-        self._title = str(title) if title else None
+        self._title = title
         self._type = "rich"
-        self._description = str(description) if description else None
+        self._description = description
         self._url = str(url) if url else None
         self._timestamp = timestamp
-        self._color = int(color) if color else None
+        self._color = int(color) if color is not None else None
         self._footer = footer
         self._image = image
         self._thumbnail = thumbnail
         self._author = author
         self._fields = fields
 
-        d_json = json.dumps(self.asdict(), cls=JsonDateTimeEncoder)
-        if len(d_json) > self.MAX_CHARACTERS:
-            limit = len(d_json) - self.MAX_CHARACTERS
+        total = self._total_characters()
+        if total > self.MAX_CHARACTERS:
             raise ValueError(
                 f"Embed exceeds maximum allowed char size of {self.MAX_CHARACTERS} "
-                f"by {limit}"
+                f"by {total - self.MAX_CHARACTERS}"
             )
+
+    def _total_characters(self) -> int:
+        """Return the number of characters Discord counts toward the total limit."""
+        texts = [self._title, self._description]
+        if self._footer:
+            texts.append(self._footer.text)
+        if self._author:
+            texts.append(self._author.name)
+        for field in self._fields or []:
+            texts += [field.name, field.value]
+        return sum(len(text) for text in texts if text)
 
     @property
     def description(self) -> str | None:
