@@ -1,12 +1,9 @@
 """Discord Embed."""
 
-import json
 import logging
 from datetime import datetime
 from types import UnionType
 from typing import Any, Union, get_origin, get_type_hints
-
-from dhooks_lite.serializers import JsonDateTimeEncoder
 
 logger = logging.getLogger(__name__)
 
@@ -368,13 +365,23 @@ class Embed(_EmbedObject):
         self._author = author
         self._fields = fields
 
-        d_json = json.dumps(self.asdict(), cls=JsonDateTimeEncoder)
-        if len(d_json) > self.MAX_CHARACTERS:
-            limit = len(d_json) - self.MAX_CHARACTERS
+        total = self._total_characters()
+        if total > self.MAX_CHARACTERS:
             raise ValueError(
                 f"Embed exceeds maximum allowed char size of {self.MAX_CHARACTERS} "
-                f"by {limit}"
+                f"by {total - self.MAX_CHARACTERS}"
             )
+
+    def _total_characters(self) -> int:
+        """Return the number of characters Discord counts toward the total limit."""
+        texts = [self._title, self._description]
+        if self._footer:
+            texts.append(self._footer.text)
+        if self._author:
+            texts.append(self._author.name)
+        for field in self._fields or []:
+            texts += [field.name, field.value]
+        return sum(len(text) for text in texts if text)
 
     @property
     def description(self) -> str | None:

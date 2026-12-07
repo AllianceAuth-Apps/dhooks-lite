@@ -325,6 +325,29 @@ class TestEmbed(TestCase):
         with self.assertRaises(ValueError):
             Embed(description=description, fields=fields)
 
+    def test_accepts_max_total_with_urls(self):
+        # when
+        x = Embed(
+            title="x" * 256,
+            description="x" * 4096,
+            footer=Footer("x" * 1648, icon_url="https://example.com/" + "x" * 500),
+            url="https://example.com/" + "x" * 500,
+            image=Image("https://example.com/" + "x" * 500),
+            timestamp=self.now,
+        )
+        # then
+        self.assertEqual(len(x.description), 4096)
+
+    def test_detects_max_total_with_footer_and_author(self):
+        with self.assertRaises(ValueError):
+            Embed(
+                title="x" * 256,
+                description="x" * 4096,
+                fields=[Field("x" * 256, "x" * 1024)],
+                footer=Footer("x" * 300),
+                author=Author("x" * 100),
+            )
+
     def test_accepts_max_description(self):
         # when
         x = Embed(description="x" * 4096)
