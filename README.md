@@ -9,7 +9,6 @@ Another simple class wrapper for interacting with Discord webhooks.
 [![Documentation Status](https://readthedocs.org/projects/dhooks-lite/badge/?version=latest)](https://dhooks-lite.readthedocs.io/en/latest/?badge=latest)
 [![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/AllianceAuth-Apps/dhooks-lite#MIT-1-ov-file)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 [![chat](https://img.shields.io/discord/790364535294132234)](https://discord.gg/zmh52wnfvM)
 
 ## Contents
@@ -56,7 +55,7 @@ Minimal example for posting a message.
 from dhooks_lite import Webhook
 
 hook = Webhook(DISCORD_WEBHOOK_URL)
-hook.execute('Hello, World!')
+hook.execute("Hello, World!")
 ```
 
 ![example1](https://i.imgur.com/t3mxMAJ.png)
@@ -70,10 +69,10 @@ from dhooks_lite import Webhook
 
 hook = Webhook(
     DISCORD_WEBHOOK_URL,
-    username='Bruce Wayne',
-    avatar_url='https://i.imgur.com/thK8erv.png'
+    username="Bruce Wayne",
+    avatar_url="https://i.imgur.com/thK8erv.png",
 )
-hook.execute('I am Batman!')
+hook.execute("I am Batman!")
 ```
 
 ![example2](https://i.imgur.com/mseg2Yx.png)
@@ -88,35 +87,29 @@ from dhooks_lite import Webhook, Embed, Footer, Image, Thumbnail, Author, Field
 
 hook = Webhook(DISCORD_WEBHOOK_URL)
 e1 = Embed(
-    description='Only a few years ago, scientists stumbled upon an electrical current of cosmic proportions.(...)',
-    title='Universe\'s highest electric current found',
-    url='https://www.newscientist.com/article/mg21028174-900-universes-highest-electric-current-found/',
+    description="Only a few years ago, scientists stumbled upon an electrical current of cosmic proportions.(...)",
+    title="Universe's highest electric current found",
+    url="https://www.newscientist.com/article/mg21028174-900-universes-highest-electric-current-found/",
     timestamp=datetime.datetime.now(),
     color=0x5CDBF0,
-    footer=Footer(
-        'Science Department',
-        'https://i.imgur.com/Bgsv04h.png'
-    ),
-    image=Image('https://i.imgur.com/eis1Y0P.jpg'),
-    thumbnail=Thumbnail('https://i.imgur.com/2A4k28x.jpg'),
+    footer=Footer("Science Department", "https://i.imgur.com/Bgsv04h.png"),
+    image=Image("https://i.imgur.com/eis1Y0P.jpg"),
+    thumbnail=Thumbnail("https://i.imgur.com/2A4k28x.jpg"),
     author=Author(
-        'John Scientist',
-        url='https://en.wikipedia.org/wiki/Albert_Einstein',
-        icon_url='https://i.imgur.com/1JoHDw1.png'
+        "John Scientist",
+        url="https://en.wikipedia.org/wiki/Albert_Einstein",
+        icon_url="https://i.imgur.com/1JoHDw1.png",
     ),
-    fields=[
-        Field('1st Measurement', 'Failed'),
-        Field('2nd Measurement', 'Succeeded')
-    ]
+    fields=[Field("1st Measurement", "Failed"), Field("2nd Measurement", "Succeeded")],
 )
 e2 = Embed(description="TOP SECRET - Do not distribute!")
 
 hook.execute(
-    'Checkout this new report from the science department:',
-    username='Bruce Wayne',
-    avatar_url='https://i.imgur.com/thK8erv.png',
+    "Checkout this new report from the science department:",
+    username="Bruce Wayne",
+    avatar_url="https://i.imgur.com/thK8erv.png",
     embeds=[e1, e2],
-    wait_for_response=True
+    wait_for_response=True,
 )
 ```
 

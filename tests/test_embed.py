@@ -103,7 +103,7 @@ class TestField(TestCase):
 
     def test_detect_invalid_inline_type(self):
         with self.assertRaises(TypeError):
-            Field(name="fruit", value="orange", inline=int(5))  # type: ignore
+            Field(name="fruit", value="orange", inline=5)  # type: ignore
 
 
 class TestFooter(TestCase):
@@ -113,7 +113,7 @@ class TestFooter(TestCase):
 
     def test_detects_wrong_type_inline(self):
         with self.assertRaises(TypeError):
-            Footer("Justice League", inline=int(1))  # type: ignore
+            Footer("Justice League", inline=1)  # type: ignore
 
     def test_create_with_name_only(self):
         x = Footer("Justice League")
@@ -163,7 +163,7 @@ class TestImage(TestCase):
 
 class TestEmbed(TestCase):
     def setUp(self) -> None:
-        self.now = dt.datetime.now()
+        self.now = dt.datetime.now(dt.timezone.utc)
 
     def test_create_with_description_only(self):
         x = Embed(description="They said the age of heroes would never come again.")
@@ -271,39 +271,39 @@ class TestEmbed(TestCase):
 
     def test_detects_wrong_type_timestamp(self):
         with self.assertRaises(TypeError):
-            Embed(timestamp=int(1))  # type: ignore
+            Embed(timestamp=1)  # type: ignore
 
     def test_detects_wrong_type_footer(self):
         with self.assertRaises(TypeError):
-            Embed(footer=int(1))  # type: ignore
+            Embed(footer=1)  # type: ignore
 
     def test_detects_wrong_type_image(self):
         with self.assertRaises(TypeError):
-            Embed(image=int(1))  # type: ignore
+            Embed(image=1)  # type: ignore
 
     def test_detects_wrong_type_thumbnail(self):
         with self.assertRaises(TypeError):
-            Embed(thumbnail=int(1))  # type: ignore
+            Embed(thumbnail=1)  # type: ignore
 
     def test_detects_wrong_type_author(self):
         with self.assertRaises(TypeError):
-            Embed(author=int(1))  # type: ignore
+            Embed(author=1)  # type: ignore
 
     def test_detects_wrong_type_fields_list(self):
         with self.assertRaises(TypeError):
-            Embed(fields=int(1))  # type: ignore
+            Embed(fields=1)  # type: ignore
 
     def test_detects_wrong_type_fields_content(self):
         with self.assertRaises(TypeError):
-            Embed(fields=[int(1), Field("x", 1)])  # type: ignore
+            Embed(fields=[1, Field("x", 1)])  # type: ignore
 
     def test_detects_max_embed_limit(self):
         description = "x" * 2000
-        fields = list()
-        for x in range(5):
-            fields.append(Field(name="name" + str(x), value="value" + "x" * 1000))
+        fields = [
+            Field(name="name" + str(x), value="value" + "x" * 1000) for x in range(5)
+        ]
         with self.assertRaises(ValueError):
-            x = Embed(description=description, fields=fields)
+            Embed(description=description, fields=fields)
 
     def test_detects_max_description_limit(self):
         large_string = "x" * 2049
@@ -316,8 +316,6 @@ class TestEmbed(TestCase):
             Embed(title=large_string)
 
     def test_detects_max_fields_limit(self):
-        fields = list()
-        for x in range(26):
-            fields.append(Field(name="name {}".format(x), value="value {}".format(x)))
+        fields = [Field(name=f"name {x}", value=f"value {x}") for x in range(26)]
         with self.assertRaises(ValueError):
-            x = Embed(fields=fields)
+            Embed(fields=fields)

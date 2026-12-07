@@ -8,13 +8,13 @@ __title__ = "dhooks_lite"
 __url__ = "https://github.com/AllianceAuth-Apps/dhooks-lite"
 
 __all__ = [
-    "UserAgent",
-    "Webhook",
-    "WebhookResponse",
     "Author",
     "Embed",
     "Field",
     "Footer",
     "Image",
     "Thumbnail",
+    "UserAgent",
+    "Webhook",
+    "WebhookResponse",
 ]

@@ -44,7 +44,7 @@ def my_sleep(value):
         raise ValueError("sleep length must be non-negative")
 
 
-@requests_mock.Mocker()
+@requests_mock.Mocker()  # noqa: PLR0904
 class TestWebhook(TestCase):
     def test_has_repr(self, requests_mocker):
         # given
@@ -85,7 +85,7 @@ class TestWebhook(TestCase):
         self.assertEqual(headers["Content-Type"], "application/json")
         self.assertEqual(
             headers["User-Agent"],
-            "{} ({}, {})".format(__title__, __url__, __version__),
+            f"{__title__} ({__url__}, {__version__})",
         )
 
     def test_request_has_custom_user_agent(self, requests_mocker):
@@ -206,20 +206,20 @@ class TestWebhook(TestCase):
     def test_detect_wrong_tts_type(self, requests_mocker):
         hook = Webhook(TEST_URL_1)
         with self.assertRaises(TypeError):
-            hook.execute("Hi there", tts=int(5))  # type: ignore
+            hook.execute("Hi there", tts=5)  # type: ignore
 
         self.assertFalse(requests_mocker.called)
 
     def test_detects_wrong_embeds_type(self, requests_mocker):
         hook = Webhook(TEST_URL_1)
         with self.assertRaises(TypeError):
-            hook.execute("dummy", embeds=int(5))  # type: ignore
+            hook.execute("dummy", embeds=5)  # type: ignore
 
         self.assertFalse(requests_mocker.called)
 
     def test_detects_wrong_embeds_element_type(self, requests_mocker):
         hook = Webhook(TEST_URL_1)
-        e = [int(5), float(5)]
+        e = [5, float(5)]
         with self.assertRaises(TypeError):
             hook.execute("dummy", embeds=e)
 
@@ -285,7 +285,7 @@ class TestWebhook(TestCase):
         self.assertEqual(requests_mocker.call_count, 4)
 
         call_list = mock_sleep.call_args_list
-        result = [args[0] for args, kwargs in [x for x in call_list]]
+        result = [args[0] for args, kwargs in list(call_list)]
         expected = [1.0, 2.0]
         self.assertListEqual(expected, result)
 

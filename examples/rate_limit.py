@@ -1,5 +1,6 @@
 import logging
 import os
+from http import HTTPStatus
 from time import sleep
 
 from dhooks_lite import Webhook
@@ -16,9 +17,9 @@ hook = Webhook(DISCORD_WEBHOOK_URL)
 max_runs = 20
 for x in range(max_runs):
     response = hook.execute(
-        "Hello, World! {} / {}".format(x + 1, max_runs), wait_for_response=True
+        f"Hello, World! {x + 1} / {max_runs}", wait_for_response=True
     )
-    if response.status_code == 429:
+    if response.status_code == HTTPStatus.TOO_MANY_REQUESTS:
         retry_after = response.content["retry_after"] / 1000
-        logging.warn("rate limited - retry after {}".format(retry_after))
+        logging.warning("rate limited - retry after %s", retry_after)
         sleep(retry_after)
