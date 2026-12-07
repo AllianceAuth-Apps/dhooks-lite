@@ -225,6 +225,18 @@ class TestWebhook(TestCase):
 
         self.assertFalse(requests_mocker.called)
 
+    def test_detects_foreign_embed_class(self, requests_mocker):
+        # given
+        class Embed:
+            def asdict(self):
+                return {}
+
+        hook = Webhook(TEST_URL_1)
+        # when/then
+        with self.assertRaises(TypeError):
+            hook.execute("dummy", embeds=[Embed()])
+        self.assertFalse(requests_mocker.called)
+
     def test_returns_none_on_invalid_response(self, requests_mocker):
         requests_mocker.register_uri(
             "POST",
@@ -483,6 +495,46 @@ class TestWebhookAndEmbed(TestCase):
         self.assertDictEqual(
             json["embeds"][1], {"description": "Hello, world! Again!", "type": "rich"}
         )
+
+    def test_accepts_max_embeds(self, requests_mocker):
+        # given
+        requests_mocker.post.return_value = self.response
+        hook = Webhook(TEST_URL_1)
+        embeds = [Embed(description=f"embed {x}") for x in range(10)]
+        # when
+        hook.execute(embeds=embeds)
+        # then
+        _, json = extract_contents(requests_mocker)
+        self.assertEqual(len(json["embeds"]), 10)
+
+    def test_detects_max_embeds_limit(self, requests_mocker):
+        # given
+        hook = Webhook(TEST_URL_1)
+        embeds = [Embed(description=f"embed {x}") for x in range(11)]
+        # when/then
+        with self.assertRaises(ValueError):
+            hook.execute(embeds=embeds)
+        self.assertFalse(requests_mocker.post.called)
+
+    def test_accepts_max_total_across_embeds(self, requests_mocker):
+        # given
+        requests_mocker.post.return_value = self.response
+        hook = Webhook(TEST_URL_1)
+        embeds = [Embed(description="x" * 3000), Embed(description="y" * 3000)]
+        # when
+        hook.execute(embeds=embeds)
+        # then
+        _, json = extract_contents(requests_mocker)
+        self.assertEqual(len(json["embeds"]), 2)
+
+    def test_detects_max_total_across_embeds(self, requests_mocker):
+        # given
+        hook = Webhook(TEST_URL_1)
+        embeds = [Embed(description="x" * 3500), Embed(description="y" * 3500)]
+        # when/then
+        with self.assertRaises(ValueError):
+            hook.execute(embeds=embeds)
+        self.assertFalse(requests_mocker.post.called)
 
 
 class TestUserAgent(TestCase):
