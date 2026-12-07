@@ -325,6 +325,13 @@ class TestEmbed(TestCase):
         with self.assertRaises(ValueError):
             Embed(description=description, fields=fields)
 
+    def test_create_with_black_color(self):
+        # when
+        x = Embed(description="x", color=0)
+        # then
+        self.assertEqual(x.color, 0)
+        self.assertEqual(x.asdict()["color"], 0)
+
     def test_accepts_max_total_with_urls(self):
         # when
         x = Embed(

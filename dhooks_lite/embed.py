@@ -358,7 +358,7 @@ class Embed(_EmbedObject):
         self._description = str(description) if description else None
         self._url = str(url) if url else None
         self._timestamp = timestamp
-        self._color = int(color) if color else None
+        self._color = int(color) if color is not None else None
         self._footer = footer
         self._image = image
         self._thumbnail = thumbnail
