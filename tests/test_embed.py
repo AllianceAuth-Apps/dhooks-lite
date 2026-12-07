@@ -305,8 +305,14 @@ class TestEmbed(TestCase):
         with self.assertRaises(ValueError):
             Embed(description=description, fields=fields)
 
+    def test_accepts_max_description(self):
+        # when
+        x = Embed(description="x" * 4096)
+        # then
+        self.assertEqual(len(x.description), 4096)
+
     def test_detects_max_description_limit(self):
-        large_string = "x" * 2049
+        large_string = "x" * 4097
         with self.assertRaises(ValueError):
             Embed(description=large_string)
 

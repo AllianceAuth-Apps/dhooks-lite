@@ -272,7 +272,7 @@ class Embed(_EmbedObject):
 
     MAX_CHARACTERS = 6000
     MAX_TITLE = 256
-    MAX_DESCRIPTION = 2048
+    MAX_DESCRIPTION = 4096
     MAX_FIELDS = 25
 
     def __init__(  # noqa: PLR0912, PLR0917
