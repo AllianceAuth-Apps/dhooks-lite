@@ -87,7 +87,7 @@ html_theme = "alabaster"
 html_theme_options = {
     "description": "Build and send Discord webhook messages with Python objects.",
     "fixed_sidebar": True,
-    "badge_branch": "master",
+    "badge_branch": "main",
     "show_powered_by": False,
     "sidebar_collapse": True,
     "extra_nav_links": {

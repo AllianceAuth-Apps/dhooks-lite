@@ -38,7 +38,7 @@ hook.execute("Hello, World!")
 
 ![Hello World](https://i.imgur.com/t3mxMAJ.png)
 
-More examples in the [documentation](https://dhooks-lite.readthedocs.io/en/stable/examples.html) and the [examples](https://github.com/AllianceAuth-Apps/dhooks-lite/tree/master/examples) folder.
+More examples in the [documentation](https://dhooks-lite.readthedocs.io/en/stable/examples.html) and the [examples](https://github.com/AllianceAuth-Apps/dhooks-lite/tree/main/examples) folder.
 
 ## Used by
 

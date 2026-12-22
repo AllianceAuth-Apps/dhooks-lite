@@ -3,7 +3,7 @@ Examples
 ========
 
 The source code of these examples is in the
-`examples <https://github.com/AllianceAuth-Apps/dhooks-lite/tree/master/examples>`_
+`examples <https://github.com/AllianceAuth-Apps/dhooks-lite/tree/main/examples>`_
 folder.
 
 Hello World
